@@ -1,0 +1,34 @@
+<!--
+  ================================================================
+  LANDING PAGE BLOCK · reviews-a · v1.0
+  Block library  : Section type = Reviews · Variant = A · 6 review cards on dark band
+  Purpose        : Social proof with concrete outcomes.
+  Depends on     : core only
+  Emits          : via core: lp:lead from data-lp-lead buttons
+  Listens for    : nothing
+  Rules          : styles scoped to .lp-s--reviews-a; script only touches its own root; no globals.
+  ================================================================
+-->
+<style>
+.lp-s--reviews-a{background:var(--ink);color:#fff;overflow:hidden}
+.lp-s--reviews-a .eyebrow{color:var(--accent)}
+.lp-s--reviews-a h2{color:#fff;font-weight:500}
+.lp-s--reviews-a mark{background:var(--primary);color:#fff;border-radius:8px;padding:0 10px}
+.lp-s--reviews-a .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.lp-s--reviews-a .review{background:#fff;color:var(--ink);border-top:4px solid var(--accent);border-radius:20px;padding:20px;display:flex;flex-direction:column}
+.lp-s--reviews-a .who{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.lp-s--reviews-a .avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;background:var(--primary)}
+.lp-s--reviews-a .name{display:block;font-weight:700;font-size:15px}
+.lp-s--reviews-a blockquote{font-size:15.5px;flex:1}
+.lp-s--reviews-a .tag{align-self:flex-start;margin-top:10px;font-size:12px;font-weight:700;background:var(--accent-tint);color:var(--ink);border-radius:999px;padding:3px 10px}
+.lp-s--reviews-a .ctas{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+@media (max-width:860px){.lp-s--reviews-a .grid{grid-template-columns:1fr}}
+</style>
+<section class="lp-s lp-s--reviews-a lp-s--lazy" data-lp-section="reviews-a" data-lp-id="reviews-a" data-lp-version="1.0" aria-labelledby="reviews-a-h">
+  <div class="wrap">
+    <div class="center"><p class="eyebrow">Reviews</p><h2 id="reviews-a-h">Customers <mark>love</mark> working with us</h2></div>
+    <div class="grid"><figure class="review"><figcaption class="who"><span class="avatar" aria-hidden="true">A</span><span><span class="name">Sample A.</span><span class="stars" aria-label="5 out of 5 stars">★★★★★</span></span></figcaption><blockquote>“Replace with a real review that mentions a concrete result.”</blockquote><span class="tag">Result tag</span></figure><figure class="review"><figcaption class="who"><span class="avatar" aria-hidden="true">B</span><span><span class="name">Sample B.</span><span class="stars" aria-label="5 out of 5 stars">★★★★★</span></span></figcaption><blockquote>“A review that removes a common worry.”</blockquote><span class="tag">Worry removed</span></figure><figure class="review"><figcaption class="who"><span class="avatar" aria-hidden="true">C</span><span><span class="name">Sample C.</span><span class="stars" aria-label="5 out of 5 stars">★★★★★</span></span></figcaption><blockquote>“A review about the experience of working with you.”</blockquote><span class="tag">Experience</span></figure><figure class="review"><figcaption class="who"><span class="avatar" aria-hidden="true">D</span><span><span class="name">Sample D.</span><span class="stars" aria-label="5 out of 5 stars">★★★★★</span></span></figcaption><blockquote>“A review from a different type of customer.”</blockquote><span class="tag">Segment</span></figure><figure class="review"><figcaption class="who"><span class="avatar" aria-hidden="true">E</span><span><span class="name">Sample E.</span><span class="stars" aria-label="5 out of 5 stars">★★★★★</span></span></figcaption><blockquote>“A short, punchy review.”</blockquote><span class="tag">Speed</span></figure><figure class="review"><figcaption class="who"><span class="avatar" aria-hidden="true">F</span><span><span class="name">Sample F.</span><span class="stars" aria-label="5 out of 5 stars">★★★★★</span></span></figcaption><blockquote>“A review about support or follow-up.”</blockquote><span class="tag">Support</span></figure></div>
+    <div class="ctas"><a class="lp-btn lp-btn--accent" href="#lead" data-lp-lead data-lp-cta="reviews_primary">Get started</a></div>
+    <div class="note"><b>reviews-a.</b> Use real reviews with permission (first name + initial). Never invent reviews or present samples as real.</div>
+  </div>
+</section>

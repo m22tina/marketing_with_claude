@@ -1,0 +1,36 @@
+{
+  "block_id": "features-a",
+  "name": "Why us A · 4 cards on brand gradient",
+  "section_type": "Why us",
+  "variant": "A · 4 cards on brand gradient",
+  "version": "1.0",
+  "status": "Approved",
+  "campaign_fit": [
+    "All"
+  ],
+  "purpose": "Differentiators in four scannable cards.",
+  "depends_on": "core only",
+  "slots": [],
+  "ctas": [],
+  "images": [],
+  "layout_reference": [],
+  "catalogue_page": null,
+  "approval": {
+    "approved_by": "Kit starter",
+    "approved_on": "2026-12-08",
+    "decisions": [
+      {
+        "decision": "Starter section shipped with the kit",
+        "why": "A proven pattern to start your library; replace the sample copy and approve your own version."
+      }
+    ]
+  },
+  "variant_of": null,
+  "history": [
+    {
+      "version": "1.0",
+      "date": "2026-12-08",
+      "change": "Starter section"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Your Brand",
+  "logo": {"file": "", "alt": "Your Brand logo"},
+  "colors": {
+    "primary": "#2f5bea", "primary-deep": "#1e40af", "primary-tint": "#e8eefd",
+    "accent": "#16a34a", "accent-press": "#15803d", "accent-tint": "#ecfdf3",
+    "ink": "#111827", "ink-2": "#1f2937", "muted": "#4b5563", "line": "#d1d5db",
+    "bg": "#ffffff", "bg-soft": "#f3f4f6", "star": "#f5b400",
+    "grad-from": "#111827", "grad-to": "#1e40af"
+  },
+  "font": {"family": "Inter", "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"},
+  "shape": {"r-sm": "8px", "r": "16px", "r-lg": "24px"},
+  "contact": {"leadUrl": "/contact/", "whatsapp": "", "phone": ""},
+  "voice": "Short, warm, plain English. Second person. One idea per sentence. No hype.",
+  "ctas": {"primary": "Get started", "secondary": "Ask a question"}
+}

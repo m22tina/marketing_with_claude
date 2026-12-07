@@ -1,0 +1,30 @@
+<!--
+  ================================================================
+  LANDING PAGE BLOCK · faq-a · v1.0
+  Block library  : Section type = FAQ · Variant = A · Accordion + FAQPage schema
+  Purpose        : Answers the objections that stop a visitor converting.
+  Depends on     : core only
+  Emits          : via core: lp:lead from data-lp-lead buttons
+  Listens for    : nothing
+  Rules          : styles scoped to .lp-s--faq-a; script only touches its own root; no globals.
+  ================================================================
+-->
+<style>
+.lp-s--faq-a{background:var(--bg-soft)}
+.lp-s--faq-a .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px}
+.lp-s--faq-a .lead{margin-bottom:20px}
+.lp-s--faq-a details{border-bottom:1px solid var(--line);padding:18px 0}
+.lp-s--faq-a summary{cursor:pointer;list-style:none;font-weight:700;font-size:18px;display:flex;justify-content:space-between;gap:16px}
+.lp-s--faq-a summary::-webkit-details-marker{display:none}
+.lp-s--faq-a summary::after{content:"+";font-size:26px;line-height:1;color:var(--primary)}
+.lp-s--faq-a details[open] summary::after{content:"–"}
+.lp-s--faq-a details p{margin-top:10px;color:var(--muted)}
+@media (max-width:860px){.lp-s--faq-a .grid{grid-template-columns:1fr}}
+</style>
+<section class="lp-s lp-s--faq-a lp-s--lazy" data-lp-section="faq-a" data-lp-id="faq-a" data-lp-version="1.0" aria-labelledby="faq-a-h">
+  <div class="wrap grid">
+    <div><p class="eyebrow">FAQ</p><h2 id="faq-a-h">Questions before you start</h2><p class="lead">Can't find your answer? We're happy to help.</p><a class="lp-btn lp-btn--secondary" href="#" data-lp-wa data-lp-cta="faq_whatsapp" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
+    <div><details open><summary>How much does it cost?</summary><p>Explain pricing or how to get a quote.</p></details><details><summary>How long does it take?</summary><p>Give a realistic timeframe.</p></details><details><summary>Who is it for?</summary><p>Describe the right customer.</p></details><details><summary>What happens after I fill in the form?</summary><p>Describe the next step and reply time.</p></details><details><summary>Can I cancel or change my mind?</summary><p>State the policy plainly.</p></details></div>
+  </div>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Explain pricing or how to get a quote."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "Give a realistic timeframe."}}, {"@type": "Question", "name": "Who is it for?", "acceptedAnswer": {"@type": "Answer", "text": "Describe the right customer."}}, {"@type": "Question", "name": "What happens after I fill in the form?", "acceptedAnswer": {"@type": "Answer", "text": "Describe the next step and reply time."}}, {"@type": "Question", "name": "Can I cancel or change my mind?", "acceptedAnswer": {"@type": "Answer", "text": "State the policy plainly."}}]}</script>
+</section>

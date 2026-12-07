@@ -1,0 +1,29 @@
+<!--
+  ================================================================
+  LANDING PAGE BLOCK · trust-bar-a · v1.0
+  Block library  : Section type = Trust bar · Variant = A · Rolling logos
+  Purpose        : Instant credibility directly under the hero.
+  Depends on     : core only
+  Emits          : via core: lp:lead from data-lp-lead buttons
+  Listens for    : nothing
+  Rules          : styles scoped to .lp-s--trust-bar-a; script only touches its own root; no globals.
+  ================================================================
+-->
+<style>
+.lp-s--trust-bar-a{padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.lp-s--trust-bar-a .head{margin-bottom:14px;text-align:center;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lp-s--trust-bar-a .marquee{overflow:hidden;display:flex;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.lp-s--trust-bar-a .track{list-style:none;display:flex;align-items:center;gap:56px;padding-right:56px;flex-shrink:0;animation:lp-roll 32s linear infinite}
+.lp-s--trust-bar-a .marquee:hover .track,.lp-s--trust-bar-a .marquee:focus-within .track{animation-play-state:paused}
+.lp-s--trust-bar-a .track li{flex-shrink:0;height:56px;display:flex;align-items:center}
+.lp-s--trust-bar-a .track img{height:48px;width:auto;max-width:170px;object-fit:contain;filter:grayscale(1);opacity:.75}
+@media (prefers-reduced-motion:reduce){.lp-s--trust-bar-a .track{animation:none}
+.lp-s--trust-bar-a .marquee{flex-wrap:wrap;justify-content:center}
+.lp-s--trust-bar-a .track[aria-hidden]{display:none}}
+@keyframes lp-roll{to{transform:translateX(-100%)}}
+</style>
+<section class="lp-s lp-s--trust-bar-a" data-lp-section="trust-bar-a" data-lp-id="trust-bar-a" data-lp-version="1.0" aria-label="Recognised by">
+  <p class="wrap head">Trusted by / recognised by</p>
+  <div class="marquee" tabindex="0"><ul class="track"><li><img src="{{img:logo-1}}" alt="Partner logo 1" height="48" loading="lazy" decoding="async"></li><li><img src="{{img:logo-2}}" alt="Partner logo 2" height="48" loading="lazy" decoding="async"></li><li><img src="{{img:logo-3}}" alt="Partner logo 3" height="48" loading="lazy" decoding="async"></li><li><img src="{{img:logo-4}}" alt="Partner logo 4" height="48" loading="lazy" decoding="async"></li><li><img src="{{img:logo-5}}" alt="Partner logo 5" height="48" loading="lazy" decoding="async"></li><li><img src="{{img:logo-6}}" alt="Partner logo 6" height="48" loading="lazy" decoding="async"></li></ul><ul class="track" aria-hidden="true"><li><img src="{{img:logo-1}}" alt="" data-alt="Partner logo 1" height="48" loading="lazy" decoding="async"></li><li><img src="{{img:logo-2}}" alt="" data-alt="Partner logo 2" height="48" loading="lazy" decoding="async"></li><li><img src="{{img:logo-3}}" alt="" data-alt="Partner logo 3" height="48" loading="lazy" decoding="async"></li><li><img src="{{img:logo-4}}" alt="" data-alt="Partner logo 4" height="48" loading="lazy" decoding="async"></li><li><img src="{{img:logo-5}}" alt="" data-alt="Partner logo 5" height="48" loading="lazy" decoding="async"></li><li><img src="{{img:logo-6}}" alt="" data-alt="Partner logo 6" height="48" loading="lazy" decoding="async"></li></ul></div>
+  <div class="wrap"><div class="note"><b>trust-bar-a.</b> Use only logos you have permission to show (clients, accreditations, press).</div></div>
+</section>

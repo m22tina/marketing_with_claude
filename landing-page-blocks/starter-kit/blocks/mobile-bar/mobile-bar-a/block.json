@@ -1,0 +1,41 @@
+{
+  "block_id": "mobile-bar-a",
+  "name": "Final CTA B · Mobile sticky bar",
+  "section_type": "Final CTA",
+  "variant": "B · Mobile sticky bar",
+  "version": "1.0",
+  "status": "Approved",
+  "campaign_fit": [
+    "All"
+  ],
+  "purpose": "Thumb-reach primary CTA on mobile; hides while the lead form is on screen.",
+  "depends_on": "core only",
+  "slots": [],
+  "ctas": [
+    {
+      "id": "mbar_primary",
+      "label": "Get started"
+    }
+  ],
+  "images": [],
+  "layout_reference": [],
+  "catalogue_page": null,
+  "approval": {
+    "approved_by": "Kit starter",
+    "approved_on": "2026-12-08",
+    "decisions": [
+      {
+        "decision": "Starter section shipped with the kit",
+        "why": "A proven pattern to start your library; replace the sample copy and approve your own version."
+      }
+    ]
+  },
+  "variant_of": null,
+  "history": [
+    {
+      "version": "1.0",
+      "date": "2026-12-08",
+      "change": "Starter section"
+    }
+  ]
+}

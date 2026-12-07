@@ -1,0 +1,58 @@
+{
+  "block_id": "hero-a",
+  "name": "Hero A · Search intent: copy left, form right",
+  "section_type": "Hero",
+  "variant": "A · Search intent: copy left, form right",
+  "version": "1.0",
+  "status": "Approved",
+  "campaign_fit": [
+    "Google Search"
+  ],
+  "purpose": "Matches the ad message and puts the lead form above the fold.",
+  "depends_on": "core only",
+  "slots": [
+    "lead-form"
+  ],
+  "ctas": [
+    {
+      "id": "hero_primary",
+      "label": "Get started"
+    },
+    {
+      "id": "hero_secondary",
+      "label": "Ask a question"
+    }
+  ],
+  "images": [
+    {
+      "slot": "hero-a-main",
+      "ratio": "16:9",
+      "min_size": "1200×675",
+      "format": "WebP or JPG, < 150 KB",
+      "subject": "Real customers or the product in use; faces visible; natural light",
+      "alt": "Describe the photo",
+      "example_repo": null,
+      "example_source": ""
+    }
+  ],
+  "layout_reference": [],
+  "catalogue_page": null,
+  "approval": {
+    "approved_by": "Kit starter",
+    "approved_on": "2026-12-08",
+    "decisions": [
+      {
+        "decision": "Starter section shipped with the kit",
+        "why": "A proven pattern to start your library; replace the sample copy and approve your own version."
+      }
+    ]
+  },
+  "variant_of": null,
+  "history": [
+    {
+      "version": "1.0",
+      "date": "2026-12-08",
+      "change": "Starter section"
+    }
+  ]
+}

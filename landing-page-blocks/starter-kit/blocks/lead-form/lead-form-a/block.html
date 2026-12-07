@@ -1,0 +1,67 @@
+<!--
+  ================================================================
+  LANDING PAGE BLOCK · lead-form-a · v1.0
+  Block library  : Section type = Lead form · Variant = A · Short form with option pre-fill
+  Purpose        : Captures a lead in one short step; pre-fills the option from any data-lp-lead button or the URL.
+  Depends on     : core only
+  Emits          : dataLayer: generate_lead {option}
+  Listens for    : lp:lead {option} · URL ?option=
+  Rules          : styles scoped to [data-lp-component="lead-form-a"]; script only touches its own root; no globals.
+  ================================================================
+-->
+<style>
+[data-lp-component="lead-form-a"]{scroll-margin-top:calc(var(--header-h) + 16px)}
+[data-lp-component="lead-form-a"] .card{background:#fff;border-radius:var(--r-lg);box-shadow:var(--shadow);padding:28px;border:1px solid var(--line)}
+[data-lp-component="lead-form-a"] h2{font-size:24px;margin-bottom:6px}
+[data-lp-component="lead-form-a"] .meta{font-size:14px;color:var(--muted);margin-bottom:18px}
+[data-lp-component="lead-form-a"] .field{margin-bottom:14px}
+[data-lp-component="lead-form-a"] .field label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+[data-lp-component="lead-form-a"] .field input,[data-lp-component="lead-form-a"] .field select,[data-lp-component="lead-form-a"] .field textarea{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:var(--r-sm);padding:10px 14px;font:400 16px var(--font);color:var(--ink);background:#fff}
+[data-lp-component="lead-form-a"] .field textarea{min-height:96px;resize:vertical}
+[data-lp-component="lead-form-a"] [aria-invalid="true"]{border-color:var(--primary)!important}
+[data-lp-component="lead-form-a"] .err{display:block;font-size:12px;color:var(--primary-deep);margin-top:4px}
+[data-lp-component="lead-form-a"] .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+[data-lp-component="lead-form-a"] .consent{display:flex;gap:10px;font-size:13px;color:var(--muted);margin:6px 0 16px;align-items:flex-start}
+[data-lp-component="lead-form-a"] .consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--primary)}
+[data-lp-component="lead-form-a"] .thanks{text-align:center;padding:12px 0}
+@media (max-width:520px){[data-lp-component="lead-form-a"] .row2{grid-template-columns:1fr}
+[data-lp-component="lead-form-a"] .card{padding:22px}}
+</style>
+<div data-lp-component="lead-form-a" data-lp-id="lead-form-a" data-lp-version="1.0" id="lead">
+  <form class="card" novalidate>
+    <h2 data-t="title">Get started</h2>
+    <p class="meta">Takes under a minute. We reply within one working day.</p>
+    <div class="field"><label for="lf-option">What are you interested in?</label>
+      <select id="lf-option" name="option" required><option value="">Choose an option</option><option value="option-1">Option one</option><option value="option-2">Option two</option><option value="option-3">Option three</option><option value="not-sure">Not sure yet</option></select></div>
+    <div class="row2">
+      <div class="field"><label for="lf-name">Name</label><input id="lf-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="lf-phone">Phone</label><input id="lf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+    </div>
+    <div class="field"><label for="lf-email">Email</label><input id="lf-email" name="email" type="email" autocomplete="email" required></div>
+    <div class="field"><label for="lf-msg">Message (optional)</label><textarea id="lf-msg" name="message"></textarea></div>
+    <label class="consent"><input type="checkbox" name="consent" required> <span>I agree to be contacted about my request and accept the <a href="#">Privacy policy</a>.</span></label>
+    <button type="submit" class="lp-btn lp-btn--primary lp-btn--block" data-t="submit">Send my request</button>
+    <div class="thanks" data-t="done" hidden><h2 tabindex="-1">Thank you!</h2><p class="meta">We'll be in touch within one working day.</p></div>
+    <div class="note"><b>lead-form-a.</b> Connect the submit handler to your CRM or form tool (see the comment in the script). Pre-fill: ?option=option-2 or any data-lp-lead data-option button.</div>
+  </form>
+</div>
+<script>
+(function(){
+  document.querySelectorAll('[data-lp-component="lead-form-a"]').forEach(function(root){
+    var f=root.querySelector('form'),opt=f.elements.option;
+    var track=function(e,d){if(window.LP&&LP.track)LP.track(e,d)};
+    function msg(el,t){el.setAttribute('aria-invalid','true');var e=el.parentNode.querySelector('.err');if(!e){e=document.createElement('small');e.className='err';el.parentNode.appendChild(e)}e.textContent=t}
+    function clear(el){el.removeAttribute('aria-invalid');var e=el.parentNode.querySelector('.err');if(e)e.remove()}
+    function preset(d){d=d||{};if(d.option&&[].some.call(opt.options,function(o){return o.value===d.option})){opt.value=d.option;clear(opt)}}
+    document.addEventListener('lp:lead',function(e){preset(e.detail)});
+    var q=new URLSearchParams(location.search);if(q.get('option'))preset({option:q.get('option')});
+    f.addEventListener('submit',function(e){e.preventDefault();var ok=true,first=null;
+      f.querySelectorAll('[required]').forEach(function(el){var bad=el.type==='checkbox'?!el.checked:!el.value.trim()||(el.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value));
+        if(bad){ok=false;if(el.type!=='checkbox')msg(el,el.type==='email'&&el.value?'Please check your email':'Please fill this in');first=first||el}else if(el.type!=='checkbox')clear(el)});
+      if(!ok){first.focus();return}
+      [].forEach.call(f.children,function(c){if(!c.matches('[data-t=done]'))c.hidden=true});f.querySelector('[data-t=done]').hidden=false;f.querySelector('[data-t=done] h2').focus();
+      track('generate_lead',{option:opt.value});
+      /* Production: send new FormData(f) to your CRM / form endpoint here, then redirect to a thank-you page */});
+  });
+})();
+</script>

@@ -1,0 +1,17 @@
+<!--
+  ================================================================
+  LANDING PAGE BLOCK · footer-a · v1.0
+  Block library  : Section type = Footer · Variant = A · Legal only
+  Purpose        : Legal links, no navigation leaks.
+  Depends on     : core only
+  Emits          : via core: lp:lead from data-lp-lead buttons
+  Listens for    : nothing
+  Rules          : styles scoped to .lp-s--footer-a; script only touches its own root; no globals.
+  ================================================================
+-->
+<style>
+.lp-s--footer-a{padding:36px 0 110px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:80px}
+.lp-s--footer-a .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.lp-s--footer-a a{margin-right:16px}
+</style>
+<footer class="lp-s lp-s--footer-a" data-lp-section="footer-a" data-lp-id="footer-a" data-lp-version="1.0"><div class="wrap"><span data-lp-brand-name>© Your company</span><span><a href="#">Privacy policy</a><a href="#">Cookie settings</a><a href="#">Terms</a></span></div></footer>

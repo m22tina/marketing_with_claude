@@ -1,0 +1,200 @@
+[
+  {
+    "block_id": "faq-a",
+    "section_type": "FAQ",
+    "variant": "A · Accordion + FAQPage schema",
+    "version": "1.0",
+    "status": "Approved",
+    "campaign_fit": [
+      "All"
+    ],
+    "purpose": "Answers the objections that stop a visitor converting.",
+    "decisions": [
+      "Starter section shipped with the kit"
+    ],
+    "used_on": [
+      "demo"
+    ],
+    "path": "blocks/faq/faq-a"
+  },
+  {
+    "block_id": "features-a",
+    "section_type": "Why us",
+    "variant": "A · 4 cards on brand gradient",
+    "version": "1.0",
+    "status": "Approved",
+    "campaign_fit": [
+      "All"
+    ],
+    "purpose": "Differentiators in four scannable cards.",
+    "decisions": [
+      "Starter section shipped with the kit"
+    ],
+    "used_on": [
+      "demo"
+    ],
+    "path": "blocks/features/features-a"
+  },
+  {
+    "block_id": "final-cta-a",
+    "section_type": "Final CTA",
+    "variant": "A · Gradient panel",
+    "version": "1.0",
+    "status": "Approved",
+    "campaign_fit": [
+      "All"
+    ],
+    "purpose": "Last conversion point for visitors who scroll to the end.",
+    "decisions": [
+      "Starter section shipped with the kit"
+    ],
+    "used_on": [
+      "demo"
+    ],
+    "path": "blocks/final-cta/final-cta-a"
+  },
+  {
+    "block_id": "footer-a",
+    "section_type": "Footer",
+    "variant": "A · Legal only",
+    "version": "1.0",
+    "status": "Approved",
+    "campaign_fit": [
+      "All"
+    ],
+    "purpose": "Legal links, no navigation leaks.",
+    "decisions": [
+      "Starter section shipped with the kit"
+    ],
+    "used_on": [
+      "demo"
+    ],
+    "path": "blocks/footer/footer-a"
+  },
+  {
+    "block_id": "header-a",
+    "section_type": "Header",
+    "variant": "A · Paid landing page, no nav",
+    "version": "1.0",
+    "status": "Approved",
+    "campaign_fit": [
+      "All"
+    ],
+    "purpose": "Trust strip + sticky header with one primary action and contact routes.",
+    "decisions": [
+      "Starter section shipped with the kit"
+    ],
+    "used_on": [
+      "demo"
+    ],
+    "path": "blocks/header/header-a"
+  },
+  {
+    "block_id": "hero-a",
+    "section_type": "Hero",
+    "variant": "A · Search intent: copy left, form right",
+    "version": "1.0",
+    "status": "Approved",
+    "campaign_fit": [
+      "Google Search"
+    ],
+    "purpose": "Matches the ad message and puts the lead form above the fold.",
+    "decisions": [
+      "Starter section shipped with the kit"
+    ],
+    "used_on": [
+      "demo"
+    ],
+    "path": "blocks/hero/hero-a"
+  },
+  {
+    "block_id": "how-it-works-a",
+    "section_type": "How it works",
+    "variant": "A · 3 steps",
+    "version": "1.0",
+    "status": "Approved",
+    "campaign_fit": [
+      "All"
+    ],
+    "purpose": "Removes uncertainty about what happens after the click.",
+    "decisions": [
+      "Starter section shipped with the kit"
+    ],
+    "used_on": [
+      "demo"
+    ],
+    "path": "blocks/how-it-works/how-it-works-a"
+  },
+  {
+    "block_id": "lead-form-a",
+    "section_type": "Lead form",
+    "variant": "A · Short form with option pre-fill",
+    "version": "1.0",
+    "status": "Approved",
+    "campaign_fit": [
+      "All"
+    ],
+    "purpose": "Captures a lead in one short step; pre-fills the option from any data-lp-lead button or the URL.",
+    "decisions": [
+      "Starter section shipped with the kit"
+    ],
+    "used_on": [
+      "demo"
+    ],
+    "path": "blocks/lead-form/lead-form-a"
+  },
+  {
+    "block_id": "mobile-bar-a",
+    "section_type": "Final CTA",
+    "variant": "B · Mobile sticky bar",
+    "version": "1.0",
+    "status": "Approved",
+    "campaign_fit": [
+      "All"
+    ],
+    "purpose": "Thumb-reach primary CTA on mobile; hides while the lead form is on screen.",
+    "decisions": [
+      "Starter section shipped with the kit"
+    ],
+    "used_on": [
+      "demo"
+    ],
+    "path": "blocks/mobile-bar/mobile-bar-a"
+  },
+  {
+    "block_id": "reviews-a",
+    "section_type": "Reviews",
+    "variant": "A · 6 review cards on dark band",
+    "version": "1.0",
+    "status": "Approved",
+    "campaign_fit": [
+      "All"
+    ],
+    "purpose": "Social proof with concrete outcomes.",
+    "decisions": [
+      "Starter section shipped with the kit"
+    ],
+    "used_on": [
+      "demo"
+    ],
+    "path": "blocks/reviews/reviews-a"
+  },
+  {
+    "block_id": "trust-bar-a",
+    "section_type": "Trust bar",
+    "variant": "A · Rolling logos",
+    "version": "1.0",
+    "status": "Approved",
+    "campaign_fit": [
+      "All"
+    ],
+    "purpose": "Instant credibility directly under the hero.",
+    "decisions": [
+      "Starter section shipped with the kit"
+    ],
+    "used_on": [
+      "demo"
+    ],
+    "path": "blocks/trust-bar/trust-bar-a"
+  }
+]

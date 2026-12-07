@@ -1,0 +1,7 @@
+{
+  "library_storage": "git",
+  "git": {"repo_url": "", "branch": "main", "save_mode": "direct"},
+  "notion": {"library_database_url": ""},
+  "approvals": "anyone",
+  "max_variants_before_asking": 2
+}

@@ -1,0 +1,40 @@
+<!--
+  ================================================================
+  LANDING PAGE BLOCK · header-a · v1.0
+  Block library  : Section type = Header · Variant = A · Paid landing page, no nav
+  Purpose        : Trust strip + sticky header with one primary action and contact routes.
+  Depends on     : core only
+  Emits          : via core: lp:lead from data-lp-lead buttons
+  Listens for    : nothing
+  Rules          : styles scoped to .lp-s--header-a; script only touches its own root; no globals.
+  ================================================================
+-->
+<style>
+.lp-s--header-a{padding:0;position:sticky;top:0;z-index:60;background:#fff}
+.lp-s--header-a .topbar{background:var(--ink);color:#fff;font-size:14px}
+.lp-s--header-a .topbar .wrap{display:flex;justify-content:center;gap:24px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.lp-s--header-a .topbar span{display:inline-flex;align-items:center;gap:6px}
+.lp-s--header-a .topbar svg{width:15px;height:15px;fill:var(--accent)}
+.lp-s--header-a .bar{border-bottom:1px solid var(--line)}
+.lp-s--header-a .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--header-h);gap:16px}
+.lp-s--header-a .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:20px}
+.lp-s--header-a .logo img{height:36px;width:auto}
+.lp-s--header-a .actions{display:flex;align-items:center;gap:12px}
+.lp-s--header-a .tel{font-weight:700;text-decoration:none;font-size:15px}
+.lp-s--header-a .actions .lp-btn{height:42px;padding:0 20px;font-size:15px}
+@media (max-width:860px){.lp-s--header-a .tel,.lp-s--header-a .actions .lp-btn--secondary{display:none}
+.lp-s--header-a .topbar span:nth-child(3){display:none}}
+@media (max-width:520px){.lp-s--header-a .actions .lp-btn--primary{display:none}}
+</style>
+<header class="lp-s lp-s--header-a" data-lp-section="header-a" data-lp-id="header-a" data-lp-version="1.0">
+  <div class="topbar"><div class="wrap"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Proof point one</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Proof point two</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Proof point three</span></div></div>
+  <div class="bar"><div class="wrap">
+    <a class="logo" href="#top" aria-label="Home"><img src="{{img:brand-logo}}" alt="Brand logo" height="36"></a>
+    <div class="actions">
+      <a class="tel" href="#" data-lp-tel data-lp-tel-text data-lp-cta="header_phone">Phone</a>
+      <a class="lp-btn lp-btn--secondary" href="#" data-lp-wa data-lp-cta="header_whatsapp" target="_blank" rel="noopener">WhatsApp us</a>
+      <a class="lp-btn lp-btn--primary" href="#lead" data-lp-lead data-lp-cta="header_primary">Get started</a>
+    </div>
+  </div></div>
+</header>
+<div class="wrap"><div class="note"><b>header-a.</b> No site navigation on a paid landing page: one exit. Phone and WhatsApp come from brand.json and hide themselves when empty.</div></div>

@@ -1,0 +1,27 @@
+<!--
+  ================================================================
+  LANDING PAGE BLOCK · mobile-bar-a · v1.0
+  Block library  : Section type = Final CTA · Variant = B · Mobile sticky bar
+  Purpose        : Thumb-reach primary CTA on mobile; hides while the lead form is on screen.
+  Depends on     : core only
+  Emits          : via core: lp:lead from data-lp-lead buttons
+  Listens for    : nothing
+  Rules          : styles scoped to .lp-s--mobile-bar-a; script only touches its own root; no globals.
+  ================================================================
+-->
+<style>
+.lp-s--mobile-bar-a{display:none;position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px;box-shadow:0 -6px 20px rgba(17,24,39,.08);transition:transform .25s}
+.lp-s--mobile-bar-a.is-hidden{transform:translateY(110%)}
+.lp-s--mobile-bar-a .lp-btn{flex:1;height:48px;padding:0 12px}
+@media (max-width:860px){.lp-s--mobile-bar-a{display:flex}}
+</style>
+<div class="lp-s--mobile-bar-a" data-lp-section="mobile-bar-a" data-lp-id="mobile-bar-a" data-lp-version="1.0"><a class="lp-btn lp-btn--primary" href="#lead" data-lp-lead data-lp-cta="mbar_primary">Get started</a></div>
+<script>
+(function(){
+  document.querySelectorAll('[data-lp-section="mobile-bar-a"]').forEach(function(bar){
+    var form=document.querySelector('[data-lp-component="lead-form"],[data-lp-component^="lead-form"]');
+    if(!form||!('IntersectionObserver' in window))return;
+    new IntersectionObserver(function(en){bar.classList.toggle('is-hidden',en[0].isIntersecting)},{threshold:.15}).observe(form);
+  });
+})();
+</script>

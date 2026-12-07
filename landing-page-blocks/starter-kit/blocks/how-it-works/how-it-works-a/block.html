@@ -1,0 +1,29 @@
+<!--
+  ================================================================
+  LANDING PAGE BLOCK · how-it-works-a · v1.0
+  Block library  : Section type = How it works · Variant = A · 3 steps
+  Purpose        : Removes uncertainty about what happens after the click.
+  Depends on     : core only
+  Emits          : via core: lp:lead from data-lp-lead buttons
+  Listens for    : nothing
+  Rules          : styles scoped to .lp-s--how-it-works-a; script only touches its own root; no globals.
+  ================================================================
+-->
+<style>
+.lp-s--how-it-works-a .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px;text-align:left;list-style:none;counter-reset:s}
+.lp-s--how-it-works-a .steps li{background:var(--bg-soft);border-radius:var(--r);padding:28px;counter-increment:s}
+.lp-s--how-it-works-a .steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.lp-s--how-it-works-a h3{font-size:20px;margin-bottom:6px}
+.lp-s--how-it-works-a p{color:var(--muted);font-size:16px}
+.lp-s--how-it-works-a .ctas{margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+@media (max-width:860px){.lp-s--how-it-works-a .steps{grid-template-columns:1fr}}
+</style>
+<section class="lp-s lp-s--how-it-works-a" data-lp-section="how-it-works-a" data-lp-id="how-it-works-a" data-lp-version="1.0" aria-labelledby="how-it-works-a-h">
+  <div class="wrap center">
+    <p class="eyebrow">How it works</p>
+    <h2 id="how-it-works-a-h">Three simple steps</h2>
+    <p class="lead">One line that answers "what happens after I click?"</p>
+    <ol class="steps"><li><h3>Tell us what you need</h3><p>Fill in the short form.</p></li><li><h3>We get back to you</h3><p>Say when and how you reply.</p></li><li><h3>You get started</h3><p>Describe the outcome.</p></li></ol>
+    <div class="ctas"><a class="lp-btn lp-btn--primary" href="#lead" data-lp-lead data-lp-cta="how_primary">Get started</a></div>
+  </div>
+</section>

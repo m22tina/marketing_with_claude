@@ -1,0 +1,19 @@
+{
+  "page": "demo",
+  "title": "Demo landing page | Your Brand",
+  "description": "A demo landing page built from the starter blocks.",
+  "config": {},
+  "blocks": [
+    "blocks/header/header-a",
+    "blocks/hero/hero-a",
+    "blocks/trust-bar/trust-bar-a",
+    "blocks/how-it-works/how-it-works-a",
+    "blocks/reviews/reviews-a",
+    "blocks/features/features-a",
+    "blocks/faq/faq-a",
+    "blocks/final-cta/final-cta-a",
+    "blocks/footer/footer-a",
+    "blocks/mobile-bar/mobile-bar-a"
+  ],
+  "slots": {"lead-form": "blocks/lead-form/lead-form-a"}
+}

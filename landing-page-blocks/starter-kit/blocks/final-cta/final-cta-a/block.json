@@ -1,0 +1,41 @@
+{
+  "block_id": "final-cta-a",
+  "name": "Final CTA A · Gradient panel",
+  "section_type": "Final CTA",
+  "variant": "A · Gradient panel",
+  "version": "1.0",
+  "status": "Approved",
+  "campaign_fit": [
+    "All"
+  ],
+  "purpose": "Last conversion point for visitors who scroll to the end.",
+  "depends_on": "core only",
+  "slots": [],
+  "ctas": [
+    {
+      "id": "final_primary",
+      "label": "Get started"
+    }
+  ],
+  "images": [],
+  "layout_reference": [],
+  "catalogue_page": null,
+  "approval": {
+    "approved_by": "Kit starter",
+    "approved_on": "2026-12-08",
+    "decisions": [
+      {
+        "decision": "Starter section shipped with the kit",
+        "why": "A proven pattern to start your library; replace the sample copy and approve your own version."
+      }
+    ]
+  },
+  "variant_of": null,
+  "history": [
+    {
+      "version": "1.0",
+      "date": "2026-12-08",
+      "change": "Starter section"
+    }
+  ]
+}

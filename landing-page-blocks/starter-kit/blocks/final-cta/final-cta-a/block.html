@@ -1,0 +1,25 @@
+<!--
+  ================================================================
+  LANDING PAGE BLOCK · final-cta-a · v1.0
+  Block library  : Section type = Final CTA · Variant = A · Gradient panel
+  Purpose        : Last conversion point for visitors who scroll to the end.
+  Depends on     : core only
+  Emits          : via core: lp:lead from data-lp-lead buttons
+  Listens for    : nothing
+  Rules          : styles scoped to .lp-s--final-cta-a; script only touches its own root; no globals.
+  ================================================================
+-->
+<style>
+.lp-s--final-cta-a{padding-bottom:0}
+.lp-s--final-cta-a .panel{background:linear-gradient(135deg,var(--grad-from),var(--grad-to));color:#fff;border-radius:var(--r-lg);padding:56px;display:grid;grid-template-columns:1.3fr .7fr;gap:32px;align-items:center}
+.lp-s--final-cta-a h2{color:#fff}
+.lp-s--final-cta-a p{color:rgba(255,255,255,.85)}
+.lp-s--final-cta-a .btns{display:flex;flex-direction:column;gap:12px}
+@media (max-width:860px){.lp-s--final-cta-a .panel{grid-template-columns:1fr;padding:32px 24px}}
+</style>
+<section class="lp-s lp-s--final-cta-a" data-lp-section="final-cta-a" data-lp-id="final-cta-a" data-lp-version="1.0" aria-labelledby="final-cta-a-h">
+  <div class="wrap"><div class="panel">
+    <div><h2 id="final-cta-a-h">Ready when you are</h2><p>Restate the main benefit and remove the last worry.</p></div>
+    <div class="btns"><a class="lp-btn lp-btn--primary" href="#lead" data-lp-lead data-lp-cta="final_primary">Get started</a><a class="lp-btn lp-btn--ghost" href="#" data-lp-wa data-lp-cta="final_whatsapp" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+  </div></div>
+</section>

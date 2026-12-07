@@ -1,0 +1,56 @@
+{
+  "block_id": "header-a",
+  "name": "Header A · Paid landing page, no nav",
+  "section_type": "Header",
+  "variant": "A · Paid landing page, no nav",
+  "version": "1.0",
+  "status": "Approved",
+  "campaign_fit": [
+    "All"
+  ],
+  "purpose": "Trust strip + sticky header with one primary action and contact routes.",
+  "depends_on": "core only",
+  "slots": [],
+  "ctas": [
+    {
+      "id": "header_primary",
+      "label": "Get started"
+    },
+    {
+      "id": "header_whatsapp",
+      "label": "WhatsApp us"
+    }
+  ],
+  "images": [
+    {
+      "slot": "brand-logo",
+      "ratio": "contain, height 36 px",
+      "min_size": "height ≥ 72 px",
+      "format": "SVG preferred",
+      "subject": "Your logo",
+      "alt": "Brand logo",
+      "example_repo": null,
+      "example_source": ""
+    }
+  ],
+  "layout_reference": [],
+  "catalogue_page": null,
+  "approval": {
+    "approved_by": "Kit starter",
+    "approved_on": "2026-12-08",
+    "decisions": [
+      {
+        "decision": "Starter section shipped with the kit",
+        "why": "A proven pattern to start your library; replace the sample copy and approve your own version."
+      }
+    ]
+  },
+  "variant_of": null,
+  "history": [
+    {
+      "version": "1.0",
+      "date": "2026-12-08",
+      "change": "Starter section"
+    }
+  ]
+}

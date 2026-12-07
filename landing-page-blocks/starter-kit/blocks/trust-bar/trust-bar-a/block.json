@@ -1,0 +1,97 @@
+{
+  "block_id": "trust-bar-a",
+  "name": "Trust bar A · Rolling logos",
+  "section_type": "Trust bar",
+  "variant": "A · Rolling logos",
+  "version": "1.0",
+  "status": "Approved",
+  "campaign_fit": [
+    "All"
+  ],
+  "purpose": "Instant credibility directly under the hero.",
+  "depends_on": "core only",
+  "slots": [],
+  "ctas": [],
+  "images": [
+    {
+      "slot": "logo-1",
+      "ratio": "contain, height 48 px",
+      "min_size": "height ≥ 96 px",
+      "format": "SVG or transparent PNG/WebP",
+      "subject": "Partner, client, accreditation or press logo (with permission)",
+      "alt": "Partner logo 1",
+      "example_repo": null,
+      "example_source": ""
+    },
+    {
+      "slot": "logo-2",
+      "ratio": "contain, height 48 px",
+      "min_size": "height ≥ 96 px",
+      "format": "SVG or transparent PNG/WebP",
+      "subject": "Partner, client, accreditation or press logo (with permission)",
+      "alt": "Partner logo 2",
+      "example_repo": null,
+      "example_source": ""
+    },
+    {
+      "slot": "logo-3",
+      "ratio": "contain, height 48 px",
+      "min_size": "height ≥ 96 px",
+      "format": "SVG or transparent PNG/WebP",
+      "subject": "Partner, client, accreditation or press logo (with permission)",
+      "alt": "Partner logo 3",
+      "example_repo": null,
+      "example_source": ""
+    },
+    {
+      "slot": "logo-4",
+      "ratio": "contain, height 48 px",
+      "min_size": "height ≥ 96 px",
+      "format": "SVG or transparent PNG/WebP",
+      "subject": "Partner, client, accreditation or press logo (with permission)",
+      "alt": "Partner logo 4",
+      "example_repo": null,
+      "example_source": ""
+    },
+    {
+      "slot": "logo-5",
+      "ratio": "contain, height 48 px",
+      "min_size": "height ≥ 96 px",
+      "format": "SVG or transparent PNG/WebP",
+      "subject": "Partner, client, accreditation or press logo (with permission)",
+      "alt": "Partner logo 5",
+      "example_repo": null,
+      "example_source": ""
+    },
+    {
+      "slot": "logo-6",
+      "ratio": "contain, height 48 px",
+      "min_size": "height ≥ 96 px",
+      "format": "SVG or transparent PNG/WebP",
+      "subject": "Partner, client, accreditation or press logo (with permission)",
+      "alt": "Partner logo 6",
+      "example_repo": null,
+      "example_source": ""
+    }
+  ],
+  "layout_reference": [],
+  "catalogue_page": null,
+  "approval": {
+    "approved_by": "Kit starter",
+    "approved_on": "2026-12-08",
+    "decisions": [
+      {
+        "decision": "Starter section shipped with the kit",
+        "why": "A proven pattern to start your library; replace the sample copy and approve your own version."
+      }
+    ]
+  },
+  "variant_of": null,
+  "history": [
+    {
+      "version": "1.0",
+      "date": "2026-12-08",
+      "change": "Starter section"
+    }
+  ]
+}
