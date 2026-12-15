@@ -1,0 +1,956 @@
+{
+ "version": 1,
+ "meta": {
+  "kind": "SEO audit",
+  "site": "example.com",
+  "url": "https://example.com/",
+  "date": "10 Dec 2026",
+  "sources": [
+   "Crawl of 212 pages (raw and rendered)",
+   "PageSpeed Insights field data",
+   "Search Console export, 28 days"
+  ],
+  "version": "seo-audit 1.0"
+ },
+ "sections": [
+  {
+   "type": "hero",
+   "eyebrow": "SEO audit",
+   "title": "Google can reach example.com, but your feature pages are hidden from it",
+   "scores": [
+    {
+     "label": "SEO health",
+     "value": 40,
+     "grade": "At risk",
+     "note": "Held at 40 by one blocker (below)"
+    },
+    {
+     "label": "AI visibility readiness",
+     "value": 69,
+     "grade": "Needs work",
+     "note": "ChatGPT and Claude can read you; Perplexity can't"
+    }
+   ],
+   "verdict": "The site is fast and well built, and the blog is indexed. Three problems stop your **feature pages** from ranking: they carry a stray `noindex` header, their text only appears after JavaScript runs, and 41 blog links point at old URLs.",
+   "cap": {
+    "title": "Score held at 40.",
+    "text": "The 9 feature pages send `X-Robots-Tag: noindex`, so Google drops them from search.",
+    "fix": "Remove the header and it can rise to 70. Putting feature text in the HTML lifts it to about 95."
+   },
+   "coverage": [
+    {
+     "state": "ok",
+     "text": "212 URLs crawled, every sitemap URL"
+    },
+    {
+     "state": "ok",
+     "text": "42 checks run"
+    },
+    {
+     "state": "warn",
+     "text": "Indexing: not checked (no Search Console)"
+    },
+    {
+     "state": "na",
+     "text": "Crawler logs not connected"
+    }
+   ]
+  },
+  {
+   "type": "actions",
+   "id": "first",
+   "nav": "Fix first",
+   "eyebrow": "Do these first",
+   "title": "3 fixes put the feature pages back in Google",
+   "lede": "Ranked by pages that make money, how many pages each fix reaches, and how long it takes.",
+   "items": [
+    {
+     "severity": "critical",
+     "title": "Remove the noindex header from feature pages",
+     "why": "All 9 pages under `/features/` tell Google not to index them. They are your best pages for buyers.",
+     "fix": "Delete the `X-Robots-Tag: noindex` rule for `/features/*` in your server or CDN settings.",
+     "impact": "High",
+     "effort": "15 min",
+     "owner": "Developer",
+     "reach": "9 pages",
+     "skill": "seo-indexing-health",
+     "link": "#iss-1"
+    },
+    {
+     "severity": "high",
+     "title": "Put feature page text in the HTML",
+     "why": "Feature pages are empty until JavaScript runs. AI crawlers never see the text, and Google sees it late.",
+     "fix": "Render the feature template on the server, or pre-render it at build time.",
+     "impact": "High",
+     "effort": "1–2 days",
+     "owner": "Developer",
+     "reach": "1 template",
+     "skill": "seo-ai-search-visibility",
+     "link": "#iss-2"
+    },
+    {
+     "severity": "medium",
+     "title": "Let Perplexity's crawler through your firewall",
+     "why": "Your robots.txt invites PerplexityBot, but Cloudflare answers it with a challenge, so Perplexity can't quote you.",
+     "fix": "In Cloudflare, allow verified AI search crawlers (PerplexityBot, OAI-SearchBot, Claude-SearchBot).",
+     "impact": "Medium",
+     "effort": "10 min",
+     "owner": "Developer",
+     "reach": "Whole site",
+     "skill": "seo-ai-search-visibility",
+     "link": "#iss-3"
+    }
+   ]
+  },
+  {
+   "type": "stats",
+   "nav": "What we read",
+   "title": "We read all 212 pages, raw and rendered",
+   "items": [
+    {
+     "value": 212,
+     "label": "URLs crawled",
+     "sub": "all 180 sitemap URLs plus 32 found by links"
+    },
+    {
+     "value": 9,
+     "label": "Templates rendered",
+     "sub": "raw HTML vs the browser"
+    },
+    {
+     "value": 11,
+     "label": "Bots probed",
+     "sub": "search, AI search and user fetchers"
+    },
+    {
+     "value": 42,
+     "label": "Checks run",
+     "sub": "each with what we saw"
+    }
+   ]
+  },
+  {
+   "type": "chapter",
+   "label": "Part 1",
+   "nav": "Feature pages",
+   "title": "Google can't keep the feature pages, so they never rank"
+  },
+  {
+   "type": "issues",
+   "summary": false,
+   "items": [
+    {
+     "id": 1,
+     "severity": "critical",
+     "area": "Indexing",
+     "owner": "Developer",
+     "effort": "15 min",
+     "title": "Feature pages send a noindex header",
+     "summary": "Google won't index any of the 9 pages under /features/.",
+     "reach": {
+      "n": 9,
+      "total": 9,
+      "unit": "feature pages"
+     },
+     "why": "A `noindex` in the HTTP header works like a meta robots tag. Google crawls the page, then leaves it out of search. These are the pages people land on when they search for what you sell.",
+     "evidence": [
+      {
+       "label": "Response header (Googlebot smartphone)",
+       "url": "https://example.com/features/time-tracking",
+       "code": "HTTP/2 200\ncontent-type: text/html; charset=utf-8\nx-robots-tag: noindex"
+      },
+      {
+       "label": "Same page in a browser",
+       "text": "The page shows normally, so nobody on the team would notice."
+      }
+     ],
+     "urls": [
+      "https://example.com/features/time-tracking",
+      "https://example.com/features/invoicing",
+      "https://example.com/features/reports",
+      "https://example.com/features/approvals",
+      "https://example.com/features/integrations"
+     ],
+     "moreUrls": 4,
+     "fix": "Find where the header is added and remove it for `/features/*`.",
+     "fixes": {
+      "Vercel / Next.js": "Remove the `X-Robots-Tag` entry for `/features/(.*)` from `headers()` in `next.config.js` or from `vercel.json`.",
+      "Cloudflare": "Rules › Transform Rules › Modify response header: delete the rule that sets `X-Robots-Tag` on `/features/*`.",
+      "Nginx": "Delete `add_header X-Robots-Tag \"noindex\";` from the `location /features/` block and reload."
+     },
+     "verify": "`curl -sI https://example.com/features/time-tracking` shows no `x-robots-tag` line, and URL Inspection in Search Console says \"Indexing allowed\". Then request indexing for the 9 pages.",
+     "skill": "seo-indexing-health",
+     "visual": {
+      "type": "table",
+      "columns": [
+       "Page",
+       "Status",
+       "X-Robots-Tag header",
+       "Google"
+      ],
+      "widths": "1.6fr 1fr 1fr 1fr",
+      "rows": [
+       {
+        "cells": [
+         {
+          "text": "`/features/time-tracking`"
+         },
+         {
+          "state": "ok",
+          "text": "200"
+         },
+         {
+          "state": "bad",
+          "text": "noindex"
+         },
+         {
+          "state": "bad",
+          "text": "Can't be indexed"
+         }
+        ],
+        "highlight": true
+       },
+       {
+        "cells": [
+         {
+          "text": "`/features/invoicing`"
+         },
+         {
+          "state": "ok",
+          "text": "200"
+         },
+         {
+          "state": "bad",
+          "text": "noindex"
+         },
+         {
+          "state": "bad",
+          "text": "Can't be indexed"
+         }
+        ],
+        "highlight": true
+       },
+       {
+        "cells": [
+         {
+          "text": "`/features/reports`"
+         },
+         {
+          "state": "ok",
+          "text": "200"
+         },
+         {
+          "state": "bad",
+          "text": "noindex"
+         },
+         {
+          "state": "bad",
+          "text": "Can't be indexed"
+         }
+        ],
+        "highlight": true
+       },
+       {
+        "cells": [
+         {
+          "text": "`/features/approvals`"
+         },
+         {
+          "state": "ok",
+          "text": "200"
+         },
+         {
+          "state": "bad",
+          "text": "noindex"
+         },
+         {
+          "state": "bad",
+          "text": "Can't be indexed"
+         }
+        ],
+        "highlight": true
+       },
+       {
+        "cells": [
+         {
+          "text": "`/features/integrations`"
+         },
+         {
+          "state": "ok",
+          "text": "200"
+         },
+         {
+          "state": "bad",
+          "text": "noindex"
+         },
+         {
+          "state": "bad",
+          "text": "Can't be indexed"
+         }
+        ],
+        "highlight": true
+       },
+       {
+        "cells": [
+         {
+          "text": "+ 4 more feature pages"
+         },
+         "",
+         {
+          "state": "bad",
+          "text": "noindex"
+         },
+         {
+          "state": "bad",
+          "text": "Can't be indexed"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": 2,
+     "severity": "high",
+     "area": "Rendering",
+     "owner": "Developer",
+     "effort": "1–2 days",
+     "title": "Feature page text only appears after JavaScript runs",
+     "summary": "The raw HTML has a title and an empty app shell.",
+     "reach": {
+      "n": 1,
+      "total": 6,
+      "unit": "templates",
+      "note": "9 pages"
+     },
+     "why": "Google renders JavaScript, but later and not always fully. ChatGPT, Claude and Perplexity read only the raw HTML, so to them these pages are blank.",
+     "evidence": [
+      {
+       "label": "Raw HTML body",
+       "url": "https://example.com/features/invoicing",
+       "code": "<body>\n  <div id=\"root\"></div>\n  <script src=\"/assets/app.3f9c.js\"></script>\n</body>"
+      },
+      {
+       "label": "Words on the page",
+       "text": "Raw HTML: **0 words**, 0 links. Rendered: **1,140 words**, 64 links."
+      }
+     ],
+     "fix": "Serve the feature template's content in the first HTML response: server-side rendering, static pre-rendering, or a pre-render service for bots as a stopgap.",
+     "verify": "`curl -s https://example.com/features/invoicing | grep -c \"Send invoices\"` returns 1 or more.",
+     "skill": "seo-ai-search-visibility",
+     "visual": {
+      "type": "compare",
+      "columns": [
+       {
+        "title": "Raw HTML",
+        "sub": "What ChatGPT, Claude and Perplexity read",
+        "state": "bad",
+        "stateText": "Empty",
+        "items": [
+         {
+          "label": "Words",
+          "value": "0",
+          "state": "bad"
+         },
+         {
+          "label": "Links",
+          "value": "0",
+          "state": "bad"
+         },
+         {
+          "label": "H1",
+          "value": "missing",
+          "state": "bad"
+         },
+         {
+          "label": "Title",
+          "value": "Invoicing | Example"
+         }
+        ]
+       },
+       {
+        "title": "Rendered page",
+        "sub": "What a person sees",
+        "state": "ok",
+        "stateText": "Complete",
+        "items": [
+         {
+          "label": "Words",
+          "value": "1,140"
+         },
+         {
+          "label": "Links",
+          "value": "64"
+         },
+         {
+          "label": "H1",
+          "value": "Send invoices in two clicks"
+         },
+         {
+          "label": "Title",
+          "value": "Invoicing | Example"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "chapter",
+   "label": "Part 2",
+   "nav": "Site structure",
+   "title": "Old links and empty tag pages waste the crawl"
+  },
+  {
+   "type": "issues",
+   "summary": false,
+   "items": [
+    {
+     "id": 4,
+     "severity": "high",
+     "area": "Links",
+     "owner": "Content",
+     "effort": "2 hours",
+     "title": "41 blog links go through redirect chains, 6 end in a 404",
+     "summary": "Links still point at URLs from before the 2025 redesign.",
+     "reach": {
+      "n": 41,
+      "total": 1840,
+      "unit": "internal links",
+      "note": "27 posts"
+     },
+     "why": "Each extra hop slows crawling and loses a little link value. The 6 dead ones send readers and Google to an error page.",
+     "evidence": [
+      {
+       "label": "Example chain",
+       "code": "/blog/kanban-guide → 301 /resources/kanban-guide → 301 /blog/kanban/ → 200"
+      }
+     ],
+     "urls": [
+      "/blog/scrum-vs-kanban (links to /blog/kanban-guide)",
+      "/blog/team-capacity (links to /pricing-old)",
+      "/blog/okr-examples (links to /templates/okr)"
+     ],
+     "moreUrls": 24,
+     "fix": "Replace each link with its final URL. Point the 6 dead links at the closest live page, or remove them.",
+     "verify": "A re-crawl shows 0 internal links to 3xx or 4xx URLs."
+    },
+    {
+     "id": 6,
+     "severity": "medium",
+     "area": "Content",
+     "owner": "Content",
+     "effort": "1 hour",
+     "title": "12 tag pages share the same title and have no text",
+     "summary": "Every /blog/tag/ page is titled \"Blog | Example\".",
+     "reach": {
+      "n": 12,
+      "total": 212,
+      "unit": "pages"
+     },
+     "why": "Empty pages with duplicate titles compete with your real posts and waste crawling.",
+     "fix": "Add `noindex` to tag pages, or give the 3 that get traffic a real title and an intro.",
+     "verify": "Tag pages show `noindex` or unique titles in a re-crawl."
+    }
+   ]
+  },
+  {
+   "type": "chapter",
+   "label": "Part 3",
+   "nav": "AI search",
+   "title": "ChatGPT and Claude can read the site, but Perplexity is blocked"
+  },
+  {
+   "type": "matrix",
+   "title": "Perplexity is the only AI engine that can't read the site",
+   "lede": "We read robots.txt and fetched your pages as each bot. Search bots decide whether you can be cited; training bots don't.",
+   "rowHeader": "Answer engine",
+   "columns": [
+    "robots.txt",
+    "Live response",
+    "Can cite you"
+   ],
+   "rows": [
+    {
+     "label": "Google AI Overviews and AI Mode",
+     "sub": "Googlebot",
+     "cells": [
+      {
+       "state": "ok",
+       "text": "Allowed"
+      },
+      {
+       "state": "ok",
+       "text": "200"
+      },
+      {
+       "state": "ok",
+       "text": "Yes"
+      }
+     ]
+    },
+    {
+     "label": "ChatGPT search",
+     "sub": "OAI-SearchBot",
+     "cells": [
+      {
+       "state": "ok",
+       "text": "Allowed"
+      },
+      {
+       "state": "ok",
+       "text": "200"
+      },
+      {
+       "state": "ok",
+       "text": "Yes"
+      }
+     ]
+    },
+    {
+     "label": "Claude",
+     "sub": "Claude-SearchBot",
+     "cells": [
+      {
+       "state": "ok",
+       "text": "Allowed"
+      },
+      {
+       "state": "ok",
+       "text": "200"
+      },
+      {
+       "state": "ok",
+       "text": "Yes"
+      }
+     ]
+    },
+    {
+     "label": "Perplexity",
+     "sub": "PerplexityBot",
+     "cells": [
+      {
+       "state": "ok",
+       "text": "Allowed"
+      },
+      {
+       "state": "bad",
+       "text": "403 challenge"
+      },
+      {
+       "state": "bad",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "label": "Copilot and Bing",
+     "sub": "bingbot",
+     "cells": [
+      {
+       "state": "ok",
+       "text": "Allowed"
+      },
+      {
+       "state": "ok",
+       "text": "200"
+      },
+      {
+       "state": "ok",
+       "text": "Yes"
+      }
+     ]
+    },
+    {
+     "label": "Model training",
+     "sub": "GPTBot, ClaudeBot, Google-Extended",
+     "cells": [
+      {
+       "state": "warn",
+       "text": "Blocked"
+      },
+      {
+       "state": "na",
+       "text": "Not tested"
+      },
+      {
+       "state": "na",
+       "text": "Not affected"
+      }
+     ]
+    }
+   ],
+   "note": "Blocking training bots is a business choice and doesn't stop you being cited. We can't see Search Console's AI setting from outside: check Settings › Search generative AI is not set to Exclude.",
+   "nav": "AI access"
+  },
+  {
+   "type": "issues",
+   "summary": false,
+   "items": [
+    {
+     "id": 3,
+     "severity": "medium",
+     "area": "AI access",
+     "owner": "Developer",
+     "effort": "10 min",
+     "title": "Perplexity is blocked by your firewall",
+     "summary": "robots.txt allows PerplexityBot, but Cloudflare returns a challenge.",
+     "why": "Perplexity can't fetch your pages, so it can't cite them. Your robots.txt says you want it to.",
+     "evidence": [
+      {
+       "label": "Fetch as PerplexityBot",
+       "code": "HTTP/2 403\ncf-mitigated: challenge\nserver: cloudflare"
+      }
+     ],
+     "fix": "In Cloudflare › Security › Bots, allow verified AI search crawlers (PerplexityBot, OAI-SearchBot, Claude-SearchBot), or switch AI Crawl Control from Block to Allow for search bots.",
+     "verify": "Cloudflare's AI Crawl Control shows PerplexityBot requests as allowed.",
+     "skill": "seo-ai-search-visibility"
+    },
+    {
+     "id": 5,
+     "severity": "low",
+     "area": "Structured data",
+     "owner": "Developer",
+     "effort": "30 min",
+     "title": "Pricing page has no product markup",
+     "why": "Optional. It can help Google and AI tools read your plans and prices correctly.",
+     "fix": "Add `Product` with `Offer` markup that matches the prices on the page.",
+     "verify": "Rich Results Test shows a valid Product item."
+    }
+   ]
+  },
+  {
+   "type": "locked",
+   "nav": "Not checked",
+   "title": "4 things this audit couldn't see",
+   "items": [
+    {
+     "title": "Which pages Google has indexed",
+     "text": "URL Inspection and Page indexing would confirm the feature pages are out and the blog is in.",
+     "needs": "Search Console"
+    },
+    {
+     "title": "Clicks at stake on each page",
+     "text": "Search Console clicks would size each fix in visits.",
+     "needs": "Search Console"
+    },
+    {
+     "title": "Which AI bots actually visit",
+     "text": "Server logs show which pages ChatGPT, Claude and Perplexity fetched.",
+     "needs": "crawler logs"
+    },
+    {
+     "title": "Bing and Copilot",
+     "text": "Bing indexing and clicks weren't read.",
+     "needs": "Bing Webmaster Tools"
+    }
+   ]
+  },
+  {
+   "type": "quadrant",
+   "eyebrow": "Plan",
+   "title": "Fix order: the noindex header first, it takes 15 minutes",
+   "points": [
+    {
+     "n": 1,
+     "label": "noindex header",
+     "impact": 9.5,
+     "effort": 1,
+     "severity": "critical",
+     "link": "#iss-1"
+    },
+    {
+     "n": 2,
+     "label": "Server-render features",
+     "impact": 8,
+     "effort": 7.5,
+     "severity": "high",
+     "link": "#iss-2"
+    },
+    {
+     "n": 3,
+     "label": "Allow Perplexity",
+     "impact": 5,
+     "effort": 1.5,
+     "severity": "medium",
+     "link": "#iss-3"
+    },
+    {
+     "n": 4,
+     "label": "Redirected links",
+     "impact": 6,
+     "effort": 3,
+     "severity": "high",
+     "link": "#iss-4"
+    },
+    {
+     "n": 5,
+     "label": "Product markup",
+     "impact": 2,
+     "effort": 3.5,
+     "severity": "low",
+     "link": "#iss-5"
+    },
+    {
+     "n": 6,
+     "label": "Tag pages",
+     "impact": 3.5,
+     "effort": 2.5,
+     "severity": "medium",
+     "link": "#iss-6"
+    }
+   ]
+  },
+  {
+   "type": "explorer",
+   "nav": "Every page",
+   "title": "All 212 URLs we crawled, with what we found on each",
+   "pages": [
+    {
+     "url": "https://example.com/features/reports",
+     "status": 200,
+     "indexable": false,
+     "why": "noindex header",
+     "title": "Reports | Example",
+     "words": 64,
+     "inlinks": 38,
+     "issues": [
+      {
+       "text": "X-Robots-Tag: noindex",
+       "bad": true
+      },
+      {
+       "text": "Text only after JavaScript",
+       "bad": true
+      }
+     ]
+    },
+    {
+     "url": "https://example.com/features/alerts",
+     "status": 200,
+     "indexable": false,
+     "why": "noindex header",
+     "title": "Alerts | Example",
+     "words": 58,
+     "inlinks": 36,
+     "issues": [
+      {
+       "text": "X-Robots-Tag: noindex",
+       "bad": true
+      },
+      {
+       "text": "Text only after JavaScript",
+       "bad": true
+      }
+     ]
+    },
+    {
+     "url": "https://example.com/blog/tag/news",
+     "status": 200,
+     "indexable": true,
+     "title": "Tag | Example",
+     "words": 0,
+     "inlinks": 12,
+     "issues": [
+      {
+       "text": "Duplicate title"
+      },
+      {
+       "text": "No text"
+      }
+     ]
+    },
+    {
+     "url": "https://example.com/blog/2024-roadmap",
+     "status": 301,
+     "indexable": false,
+     "why": "Redirects",
+     "title": "",
+     "words": 0,
+     "inlinks": 7,
+     "issues": [
+      {
+       "text": "Linked through a 3-hop chain",
+       "bad": true
+      }
+     ]
+    },
+    {
+     "url": "https://example.com/pricing",
+     "status": 200,
+     "indexable": true,
+     "title": "Pricing | Example",
+     "words": 540,
+     "inlinks": 212,
+     "issues": [
+      {
+       "text": "No Product markup"
+      }
+     ]
+    },
+    {
+     "url": "https://example.com/blog/how-to-track-seo",
+     "status": 200,
+     "indexable": true,
+     "title": "How to track SEO in 2026 | Example",
+     "words": 1840,
+     "inlinks": 14,
+     "issues": []
+    }
+   ],
+   "note": "Shortened for the example; a real report lists every URL"
+  },
+  {
+   "type": "checks",
+   "nav": "Every check",
+   "title": "42 checks, and what we saw for each",
+   "groups": [
+    {
+     "area": "Crawling",
+     "items": [
+      {
+       "id": "CRAWL-001",
+       "title": "robots.txt reachable",
+       "state": "pass",
+       "note": "200"
+      },
+      {
+       "id": "AIV-003",
+       "title": "Firewall blocks a search or AI bot",
+       "state": "fail",
+       "note": "PerplexityBot gets 403 at Cloudflare"
+      }
+     ]
+    },
+    {
+     "area": "Indexing",
+     "items": [
+      {
+       "id": "IDX-001",
+       "title": "noindex on an important page",
+       "state": "fail",
+       "note": "9 feature pages send X-Robots-Tag: noindex"
+      },
+      {
+       "id": "IDX-013",
+       "title": "Indexable pages not indexed",
+       "state": "not_checked",
+       "note": "Needs Search Console"
+      }
+     ]
+    },
+    {
+     "area": "Rendering",
+     "items": [
+      {
+       "id": "JS-001",
+       "title": "Main content in raw HTML",
+       "state": "fail",
+       "note": "Feature pages: 64 words raw, 910 rendered"
+      }
+     ]
+    },
+    {
+     "area": "Links",
+     "items": [
+      {
+       "id": "REDIR-001",
+       "title": "Internal links to redirects",
+       "state": "fail",
+       "note": "41 links, 6 end in 404"
+      }
+     ]
+    },
+    {
+     "area": "Content",
+     "items": [
+      {
+       "id": "META-003",
+       "title": "Duplicate titles",
+       "state": "partial",
+       "note": "12 tag pages share one title"
+      }
+     ]
+    },
+    {
+     "area": "Speed",
+     "items": [
+      {
+       "id": "CWV-001",
+       "title": "Real-user LCP",
+       "state": "pass",
+       "note": "2.1 s mobile"
+      }
+     ]
+    }
+   ],
+   "note": "Shortened for the example; a real report lists every check run"
+  },
+  {
+   "type": "checklist",
+   "eyebrow": "What's working",
+   "title": "Speed, HTTPS and the sitemap are fine; keep them that way",
+   "items": [
+    {
+     "title": "Fast for real visitors",
+     "note": "LCP 1.9 s, INP 140 ms and CLS 0.02 for 75% of visits."
+    },
+    {
+     "title": "One clean version of every URL",
+     "note": "http, www and trailing-slash versions all redirect once to https://example.com/."
+    },
+    {
+     "title": "Sitemap is accurate",
+     "note": "190 URLs, all return 200 and are indexable, except the 9 feature pages."
+    },
+    {
+     "title": "Blog posts are indexed and rank",
+     "note": "Top 20 pages by clicks are all indexed."
+    },
+    {
+     "title": "Search bots can reach you",
+     "note": "Googlebot and Bingbot get the same 200 response as a browser."
+    },
+    {
+     "title": "Structured data is valid",
+     "note": "Organization and Article markup parse without errors."
+    }
+   ]
+  },
+  {
+   "type": "notes",
+   "eyebrow": "Fine print",
+   "title": "How we checked",
+   "groups": [
+    {
+     "title": "Not checked",
+     "items": [
+      "Search Console's AI setting and manual actions (needs access)",
+      "Server logs (none shared)",
+      "Backlinks (no link data connected)",
+      "Pages behind log-in"
+     ]
+    },
+    {
+     "title": "Not scored on purpose",
+     "items": [
+      "Title length in characters",
+      "Text-to-HTML ratio",
+      "llms.txt",
+      "HTML validation"
+     ]
+    },
+    {
+     "title": "How we checked",
+     "items": [
+      "Fetched every page raw and rendered, as a browser and as each bot",
+      "Every issue shows the response or HTML we saw",
+      "Scores leave out checks we couldn't run"
+     ]
+    }
+   ]
+  }
+ ]
+}

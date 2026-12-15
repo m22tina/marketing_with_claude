@@ -5,7 +5,7 @@ A pack of 17 Claude skills for SEO work: audits, traffic drops, quick wins, repo
 | Skill | What it does | Added |
 |---|---|---|
 | seo-setup | Records a site's basics and data sources in seo-context.md, which every other skill reads first | Yes |
-| seo-audit | Full SEO audit with evidence for every finding and an HTML slide deck | |
+| seo-audit | Full SEO audit with evidence for every finding and an HTML slide deck | Yes |
 | seo-html-report | Turns any SEO analysis into a self-contained HTML slide deck | |
 | seo-report | Plain-language weekly or monthly SEO report | |
 | seo-traffic-drop | Explains a sudden fall in Google clicks and names the likely cause | |
