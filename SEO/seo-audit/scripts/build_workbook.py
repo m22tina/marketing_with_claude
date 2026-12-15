@@ -182,7 +182,7 @@ def main():
             "Time": j.get("effort", ""),
             "Pages affected": reach.get("n") if reach.get("n") is not None else (len(urls) or None),
             "Why it matters": plain(j.get("why")),
-            "What to do": plain(j.get("fix")),
+            "What to do": plain(((j.get("fix_title") or "").rstrip(".") + ". " if j.get("fix_title") else "") + (j.get("fix") or "")),
             "Steps": "\n".join(f"{i + 1}. {plain(s)}" for i, s in enumerate(steps)),
             "Done when": plain(j.get("verify")),
             "Example": urls[0] if urls else "",
