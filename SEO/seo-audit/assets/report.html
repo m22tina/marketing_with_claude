@@ -552,6 +552,7 @@ b{font-weight:500}
 .bwk li b.n{width:26px;height:26px;border-radius:50%;background:var(--bad-dot);color:#fff;display:grid;place-items:center;font-size:13px}
 .bwk li code{font-size:12.5px;word-break:break-all}
 @media (max-width:820px){.lk,.bwk{grid-template-columns:1fr}.ck2{grid-template-columns:repeat(2,minmax(0,1fr))}.xp .sc2{max-height:70vh}}
+.ttl{width:100%}.iexp{font-size:19px;line-height:1.45;color:var(--fg2);max-width:860px;margin:12px auto 0;text-align:center;text-wrap:balance}
 </style>
 </head>
 <body>
@@ -719,7 +720,7 @@ C.hero = s => {
 C.actions = s => {
   slide(labelOf(s, "Fix first"), [head(s), h("ol", { class: "pts" }, (s.items || []).map((a, i) => h("li", { class: "rv", style: `--i:${i + 2}` },
     h("span", { class: "k" }, pad(i + 1)),
-    h("div", null, h("h3", null, rich(a.title)), a.fix ? h("p", { class: "do" }, rich(a.fix)) : null, D.ledes === true && a.why ? h("p", { class: "why" }, rich(a.why)) : null),
+    h("div", null, h("h3", null, rich(a.title)), a.fix ? h("p", { class: "do" }, rich((a.fix_title ? "**" + String(a.fix_title).replace(/\.$/, "") + ".** " : "") + a.fix)) : null, D.ledes === true && a.why ? h("p", { class: "why" }, rich(a.why)) : null),
     h("div", { class: "meta" }, a.impact ? chip(/high/i.test(a.impact) ? "brand" : "", a.impact + " impact") : null,
       [a.effort, a.owner].filter(Boolean).length ? h("span", null, [a.effort, a.owner].filter(Boolean).join(" · ")) : null,
       a.reach ? h("span", { class: "rch2" }, a.reach) : null))))], { id: s.id });
@@ -791,11 +792,12 @@ function issueSlide(it, i, total) {
   const wb = D.workbook ? (typeof D.workbook === "string" ? { href: D.workbook } : D.workbook) : (FILES.find(f => f.kind === "sheet") || null);
   const metaRow = h("div", { class: "imeta rv", style: "--i:1" }, it.job ? h("b", { class: "jb" }, it.job) : null, sevChip(it.severity), [it.owner, it.effort].filter(Boolean).map(t => h("span", null, t)),
     wb && wb.href ? h("a", { class: "wbk", href: wb.href, target: "_blank", rel: "noopener" }, (wb.label || "Every page for this job in the spreadsheet") + (it.job ? ` (${it.job})` : "")) : null);
-  const title = h("h2", { class: "h rv" }, rich(it.title));
-  const fixBox = it.fix ? h("div", { class: "fixbox" }, h("h4", null, "How to fix"), h("p", { class: "do" }, rich(it.fix))) : null;
+  const title = it.explain ? h("div", { class: "ttl" }, h("h2", { class: "h rv" }, rich(it.title)), h("p", { class: "iexp rv", style: "--i:1" }, rich(it.explain))) : h("h2", { class: "h rv" }, rich(it.title));
+  const fixText = it.fix ? (it.fix_title ? "**" + String(it.fix_title).replace(/\.$/, "") + ".** " : "") + it.fix : "";
+  const fixBox = it.fix ? h("div", { class: "fixbox" }, h("h4", null, "How to fix"), h("p", { class: "do" }, rich(fixText))) : null;
   if (it.visual && VIS[it.visual.type] && !it.side) {
     slide(label, [h("div", { class: "ihd ctr" }, title, metaRow), h("div", { class: "rv", style: "--i:2" }, VIS[it.visual.type](it.visual)),
-      it.fix ? h("div", { class: "fixbar rv", style: "--i:5" }, h("b", null, "How to fix"), h("span", null, rich(it.fix))) : null, h("div", { class: "acts ctr rv", style: "--i:6" }, promptBtn, copyBtn)], { id });
+      it.fix ? h("div", { class: "fixbar rv", style: "--i:5" }, h("b", null, "How to fix"), h("span", null, rich(fixText))) : null, h("div", { class: "acts ctr rv", style: "--i:6" }, promptBtn, copyBtn)], { id });
     return;
   }
   const reach = it.reach ? h("div", { class: "rch" }, h("b", null, num(it.reach.n)), h("span", null, it.reach.total ? `of ${fmt(it.reach.total)} ${it.reach.unit || "pages"}` : it.reach.unit || "pages")) : null;
@@ -814,7 +816,7 @@ function fixPrompt(it) {
   if (it.why) L.push("", "Why it matters: " + it.why);
   (it.evidence || []).forEach(e => L.push("", "Evidence" + (e.url ? " from " + e.url : "") + ":", e.code || e.text || ""));
   if ((it.urls || []).length) L.push("", "Pages:", ...it.urls.slice(0, 50).map(u => "- " + u));
-  if (it.fix) L.push("", "What to change: " + it.fix);
+  if (it.fix) L.push("", "What to change: " + (it.fix_title ? String(it.fix_title).replace(/\.$/, "") + ". " : "") + it.fix);
   if (it.fixes) Object.entries(it.fixes).forEach(([k, v]) => L.push(`${k}: ${v}`));
   if (it.code) L.push("", "Suggested code:", it.code);
   L.push("", "Steps:", "1. Find where this is set in the codebase or CMS and explain the cause in one or two lines.", "2. Make the smallest change that fixes it on every page listed, without changing URLs that already rank.", "3. Show me the diff before applying it.");
@@ -828,7 +830,7 @@ function ticket(it) {
   if (it.why) L.push("", "Why: " + it.why);
   (it.evidence || []).forEach(e => L.push("", (e.label || "Evidence") + (e.url ? " (" + e.url + ")" : "") + ":", e.code || e.text || ""));
   if ((it.urls || []).length) L.push("", "Pages:", ...it.urls.slice(0, 50).map(u => "- " + u));
-  if (it.fix) L.push("", "Fix: " + it.fix);
+  if (it.fix) L.push("", "Fix: " + (it.fix_title ? String(it.fix_title).replace(/\.$/, "") + ". " : "") + it.fix);
   if (it.fixes) Object.entries(it.fixes).forEach(([k, v]) => L.push(`${k}: ${v}`));
   if (it.code) L.push("", it.code);
   if ((it.steps || []).length) L.push("", "Steps:", ...it.steps.map((x, i) => `${i + 1}. ${x}`));

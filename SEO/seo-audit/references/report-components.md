@@ -90,7 +90,7 @@ Add `"short": false` to skip "The short version" slide. `value` 0–100, or `nul
 A row of big numbers. `{ "type": "stats", "items": [{ "value": 24, "of": 30, "label": "Questions answered", "sub": "rich", "tone": "ok" }] }`. Numbers count up; `value` can also be text. `tone`: `ok`, `warn`, `bad`, `brand`. `decimals` for decimal numbers, `unit` for a small unit after the number.
 
 ### actions
-The top fixes as a numbered list on one slide (best with 3, works with 2–5). Items: `title`, `why`, `fix`, `severity`, `impact`, `effort`, `owner`, `reach` (text like "9 pages"), `skill` (the skill to run next), `link`.
+The top fixes as a numbered list on one slide (best with 3, works with 2–5). Items: `title` (the problem), `why`, `fix_title` (the instruction, shown bold), `fix`, `severity`, `impact`, `effort`, `owner`, `reach` (text like "9 pages"), `skill` (the skill to run next), `link`.
 
 ### checklist
 What's working, or any pass/warn/fail list. Items: `title`, `note`, `state` (`ok` default, `warn`, `bad`, `na`).
@@ -113,7 +113,9 @@ The fix queue: one summary slide listing every issue (severity, area, owner, tim
 | `why` | Why it matters (rich) |
 | `evidence` | List of `{ "label", "url", "code" }` (a raw header, HTML line or command output, shown monospaced) or `{ "label", "text" }` |
 | `urls`, `moreUrls` | Up to 12 example URLs are shown; `moreUrls` adds "and N more" |
-| `fix` | What to do (rich) |
+| `explain` | One plain sentence shown under the title that explains the problem further, for a reader who has never done SEO ("A full copy of the website on staging.example.com is open to the public and tells Google to index it.") |
+| `fix_title` | The fix as a short instruction ("Shut the staging copy out of Google"). Shown in bold at the start of the fix box |
+| `fix` | What to do, after `fix_title` (rich) |
 | `fixes` | Platform tabs: `{ "Shopify": "...", "WordPress": "...", "Nginx": "..." }` |
 | `code`, `codeLabel` | A ready-to-paste snippet (redirect rule, meta tag, JSON-LD), shown as a light "Add this" card; `codeLabel` renames it |
 | `verify` | "Done when": how to confirm the fix worked (rich) |
@@ -121,7 +123,7 @@ The fix queue: one summary slide listing every issue (severity, area, owner, tim
 | `side` | Optional. One or more visuals for the right column, each `{ "type", "label", ... }`: `table`, `bars`, `compare` or `scale`. When set, `evidence` isn't drawn on the slide but still goes into the prompt |
 | `visual` | Optional. Draws a picture of the problem on the issue's slide instead of the evidence blocks: any `table`, `matrix`, `links`, `bars`, `compare`, `serp` or `browser` object (same fields as the component, without `title`). Use it when the problem is easiest to see: a table of the affected pages with their status, the links pointing at a page, before and after |
 
-An issue slide shows only the title, a meta row (severity, owner, time), the big reach number, the fix and two buttons. `summary`, `why`, `verify` and `urls` stay in the data and go into the copied prompt and ticket, so still fill them. "Pages affected" shows only when there's no evidence or `side` visual. Keep titles under about 60 characters.
+An issue slide shows only the title, the `explain` line under it, a meta row (severity, owner, time), the big reach number, the fix and two buttons. `summary`, `why`, `verify` and `urls` stay in the data and go into the copied prompt and ticket, so still fill them. "Pages affected" shows only when there's no evidence or `side` visual. Keep titles under about 60 characters.
 
 The `scale` visual is a good / needs work / poor bar with a marker, for CLS, LCP and similar: `{ "type": "scale", "name": "CLS", "value": 0.31, "display": "0.31", "good": 0.1, "poor": 0.25, "max": 0.5, "events": [{ "value": 0.31, "label": "Now", "at": "Dec" }] }`.
 

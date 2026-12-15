@@ -118,7 +118,7 @@ def job_block(j, by_job, sidx, sheet_name, max_urls=40):
         for e in ev:
             L += [f"{plain(e.get('label') or 'Evidence')}" + (f" ({e['url']})" if e.get("url") else "") + ":", plain(e.get("code") or e.get("text"))]
     if j.get("fix"):
-        L += ["", "What to change: " + plain(j["fix"])]
+        L += ["", "What to change: " + plain(((j.get("fix_title") or "").rstrip(".") + ". " if j.get("fix_title") else "") + j["fix"])]
     if j.get("code"):
         L += ["", (j.get("codeLabel") or "Use this") + ":", j["code"]]
     if j.get("steps"):
