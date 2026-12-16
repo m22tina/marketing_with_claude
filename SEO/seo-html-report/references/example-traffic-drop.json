@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "meta": {
+    "kind": "Traffic drop",
+    "site": "example.com",
+    "date": "10 Dec 2026",
+    "sources": ["Search Console, 16 months", "GA4", "Google update dates"],
+    "version": "seo-traffic-drop 1.0"
+  },
+  "sections": [
+    {
+      "type": "hero",
+      "eyebrow": "Traffic drop",
+      "title": "Clicks fell 31% after 14 November, and two blog guides lost most of it",
+      "scores": [],
+      "verdict": "Google's November core update moved your two biggest how-to guides from position 3 to 9. The rest of the site held steady, and product pages grew 6%.",
+      "coverage": [{ "state": "ok", "text": "16 months of Search Console" }, { "state": "ok", "text": "GA4 connected" }, { "state": "na", "text": "No server logs" }]
+    },
+    {
+      "type": "stats", "eyebrow": "Last 28 days vs the 28 before", "title": "The drop in four numbers",
+      "items": [
+        { "value": -31, "unit": "%", "label": "Clicks", "sub": "12,400 → 8,560", "tone": "bad" },
+        { "value": -12, "unit": "%", "label": "Impressions", "sub": "410k → 361k", "tone": "warn" },
+        { "value": 2.1, "decimals": 1, "unit": "%", "label": "Click-through rate", "sub": "was 3.0%", "tone": "bad" },
+        { "value": 74, "unit": "%", "label": "Of the loss on 2 pages", "sub": "2,840 of 3,840 clicks", "tone": "brand" }
+      ]
+    },
+    {
+      "type": "line", "id": "trend", "nav": "Trend", "eyebrow": "Daily clicks", "title": "The fall starts the day the update did",
+      "labels": ["1 Oct", "8 Oct", "15 Oct", "22 Oct", "29 Oct", "5 Nov", "12 Nov", "19 Nov", "26 Nov", "3 Dec", "10 Dec"],
+      "series": [
+        { "name": "This year", "values": [440, 452, 438, 461, 455, 447, 450, 352, 306, 298, 301] },
+        { "name": "Last year", "values": [380, 391, 377, 395, 402, 388, 396, 392, 371, 350, 344], "dashed": true }
+      ],
+      "markers": [{ "at": 6, "label": "Core update starts" }],
+      "note": "Last year's line shows no seasonal dip in the same weeks."
+    },
+    {
+      "type": "bars", "id": "pages", "nav": "Pages", "eyebrow": "Where the clicks went", "title": "Two guides lost three quarters of the clicks",
+      "items": [
+        { "label": "/blog/kanban-guide", "value": 1720, "display": "−1,720", "tone": "bad" },
+        { "label": "/blog/gantt-chart-template", "value": 1120, "display": "−1,120", "tone": "bad" },
+        { "label": "/blog/okr-examples", "value": 410, "display": "−410", "tone": "warn" },
+        { "label": "/features/time-tracking", "value": 180, "display": "+180", "tone": "ok", "highlight": true },
+        { "label": "Everything else", "value": 590, "display": "−590", "tone": "fg" }
+      ]
+    },
+    {
+      "type": "compare", "eyebrow": "The biggest loser", "title": "What changed for the kanban guide",
+      "columns": [
+        { "title": "Before the update", "sub": "17 Oct – 13 Nov", "items": [{ "label": "Clicks", "value": "2,610" }, { "label": "Average position", "value": "3.2" }, { "label": "Top query", "value": "kanban board" }] },
+        { "title": "After the update", "sub": "14 Nov – 10 Dec", "state": "bad", "stateText": "Down", "items": [{ "label": "Clicks", "value": "890", "state": "bad" }, { "label": "Average position", "value": "8.7", "state": "bad" }, { "label": "Top query", "value": "kanban board" }] }
+      ]
+    },
+    {
+      "type": "donut", "eyebrow": "Causes ruled out", "title": "It isn't technical, and it isn't seasonal",
+      "items": [
+        { "label": "Ranking loss after the core update", "value": 2840, "tone": "bad" },
+        { "label": "Lower click-through on stable rankings", "value": 410, "tone": "warn" },
+        { "label": "Smaller changes across the site", "value": 590, "tone": "na" }
+      ],
+      "center": { "value": "3,840", "label": "clicks lost" }
+    },
+    {
+      "type": "table", "eyebrow": "Checked", "title": "What we ruled out",
+      "columns": ["Possible cause", "What we checked", "Result"],
+      "rows": [
+        ["Pages removed from Google", "URL Inspection on both guides", { "state": "ok", "text": "Indexed" }],
+        ["Tracking change", "GA4 sessions vs Search Console clicks", { "state": "ok", "text": "Both fell together" }],
+        ["Seasonality", "Same weeks last year", { "state": "ok", "text": "No dip" }],
+        ["Core update", "Google's update dates", { "state": "bad", "text": "Starts 13 Nov" }]
+      ]
+    },
+    {
+      "type": "roadmap", "eyebrow": "Next steps", "title": "What to do this month",
+      "phases": [
+        { "label": "This week", "title": "Compare", "items": [{ "title": "Read the 3 pages now above the kanban guide", "owner": "Content" }] },
+        { "label": "Next 2 weeks", "title": "Improve", "items": [{ "title": "Add the first-hand examples and templates those pages have", "owner": "Content" }, { "title": "Update the Gantt template download", "owner": "Content" }] },
+        { "label": "In 4 weeks", "title": "Check", "items": [{ "title": "Re-run this report and compare positions", "owner": "You" }] }
+      ]
+    },
+    {
+      "type": "notes", "eyebrow": "Fine print", "title": "How we worked this out",
+      "groups": [
+        { "title": "Data", "items": ["Search Console, web search, all countries", "Dates compared: 14 Nov – 10 Dec vs 17 Oct – 13 Nov", "Brand searches excluded"] },
+        { "title": "Not checked", "items": ["Server logs", "Backlinks"] }
+      ]
+    }
+  ]
+}
