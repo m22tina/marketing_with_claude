@@ -12,7 +12,7 @@ A pack of 17 Claude skills for SEO work: audits, traffic drops, quick wins, repo
 | seo-content-decay | Finds pages slowly losing clicks and says keep, refresh, merge or remove | Yes |
 | seo-striking-distance | Finds searches ranking at positions 4 to 20 and how to move them up | Yes |
 | seo-ctr-leak | Finds pages that rank well but get fewer clicks than they should | Yes |
-| seo-titles-and-descriptions | Rewrites titles and meta descriptions from real search data | |
+| seo-titles-and-descriptions | Rewrites titles and meta descriptions from real search data | Yes |
 | seo-cannibalization | Finds searches where two of your own pages compete | |
 | seo-rising-and-lost-queries | Finds new, growing and lost searches | |
 | seo-brand-vs-nonbrand | Separates brand searches from searches found through SEO | |
