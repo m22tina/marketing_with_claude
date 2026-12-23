@@ -13,7 +13,7 @@ A pack of 17 Claude skills for SEO work: audits, traffic drops, quick wins, repo
 | seo-striking-distance | Finds searches ranking at positions 4 to 20 and how to move them up | Yes |
 | seo-ctr-leak | Finds pages that rank well but get fewer clicks than they should | Yes |
 | seo-titles-and-descriptions | Rewrites titles and meta descriptions from real search data | Yes |
-| seo-cannibalization | Finds searches where two of your own pages compete | |
+| seo-cannibalization | Finds searches where two of your own pages compete | Yes |
 | seo-rising-and-lost-queries | Finds new, growing and lost searches | |
 | seo-brand-vs-nonbrand | Separates brand searches from searches found through SEO | |
 | seo-money-pages | Ranks SEO work by conversions using Search Console and GA4 | |
