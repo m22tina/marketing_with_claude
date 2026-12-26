@@ -16,7 +16,7 @@ A pack of 17 Claude skills for SEO work: audits, traffic drops, quick wins, repo
 | seo-cannibalization | Finds searches where two of your own pages compete | Yes |
 | seo-rising-and-lost-queries | Finds new, growing and lost searches | Yes |
 | seo-brand-vs-nonbrand | Separates brand searches from searches found through SEO | Yes |
-| seo-money-pages | Ranks SEO work by conversions using Search Console and GA4 | |
+| seo-money-pages | Ranks SEO work by conversions using Search Console and GA4 | Yes |
 | seo-indexing-health | Finds pages Google won't index and groups them by cause | |
 | seo-change-impact | Checks whether an SEO change worked, with a dated change log | |
 | seo-ai-search-visibility | Checks how the site shows up in ChatGPT, Perplexity, Gemini and AI Overviews | |
