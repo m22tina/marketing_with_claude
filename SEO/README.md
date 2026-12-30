@@ -20,4 +20,4 @@ A pack of 17 Claude skills for SEO work: audits, traffic drops, quick wins, repo
 | seo-indexing-health | Finds pages Google won't index and groups them by cause | Yes |
 | seo-change-impact | Checks whether an SEO change worked, with a dated change log | Yes |
 | seo-ai-search-visibility | Checks how the site shows up in ChatGPT, Perplexity, Gemini and AI Overviews | Yes |
-| seo-local-audit | Audits Google Maps and Business Profile visibility for local searches | |
+| seo-local-audit | Audits Google Maps and Business Profile visibility for local searches | Yes |
